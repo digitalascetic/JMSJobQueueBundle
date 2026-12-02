@@ -10,7 +10,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class ScheduledEveryFewSecondsCommand extends Command implements CronCommand
 {
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('scheduled-every-few-seconds');
     }
@@ -25,7 +25,7 @@ class ScheduledEveryFewSecondsCommand extends Command implements CronCommand
         return new Job('scheduled-every-few-seconds');
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->writeln('Done');
         return 0;
