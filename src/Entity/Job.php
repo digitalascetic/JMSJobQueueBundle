@@ -186,8 +186,8 @@ class Job
     #[ORM\JoinColumn(name: "originalJob_id", referencedColumnName: "id")]
     private $originalJob;
 
-    /** @ORM\OneToMany(targetEntity = "Job", mappedBy = "originalJob", cascade = {"persist", "remove", "detach", "refresh"}) */
-    #[ORM\OneToMany(mappedBy: "originalJob", targetEntity: "Job", cascade: ["persist", "remove", "detach", "refresh"])]
+    /** @ORM\OneToMany(targetEntity = "Job", mappedBy = "originalJob", cascade = {"persist", "remove", "refresh"}) */
+    #[ORM\OneToMany(mappedBy: "originalJob", targetEntity: "Job", cascade: ["persist", "remove", "refresh"])]
     private $retryJobs;
 
     /** @ORM\Column(type = "jms_job_safe_object", name="stackTrace", nullable = true) */

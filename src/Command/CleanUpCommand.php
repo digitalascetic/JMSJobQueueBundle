@@ -104,7 +104,7 @@ class CleanUpCommand extends Command
 
             $result = $con->executeQuery($incomingDepsSql, array('id' => $job->getId()));
             if ($result->fetchOne() !== false) {
-                $em->transactional(function () use ($em, $job) {
+                $em->wrapInTransaction(function () use ($em, $job) {
                     $this->resolveDependencies($em, $job);
                     $em->remove($job);
                 });

@@ -1,5 +1,13 @@
 # CHANGELOG
 
+7.1.0
+-----
+* Compatible with Doctrine ORM 3 and DBAL 4, still working on ORM 2.20 and DBAL 3.
+* Array and scalar parameter types use `ArrayParameterType` and `ParameterType` instead of `Connection::PARAM_*_ARRAY` and `\PDO::PARAM_*`.
+* `Statement::execute()` replaced by `executeStatement()` and `EntityManager::transactional()` by `wrapInTransaction()`.
+* `SafeObjectType` declares the DBAL 4 method signatures and throws a plain `ConversionException`.
+* Removed the `setSQLLogger(null)` call from `RunCommand` and the `detach` cascade from `Job::$retryJobs`.
+
 7.0.0
 -----
 * Requires Symfony ^7.4 and PHP ^8.2.
