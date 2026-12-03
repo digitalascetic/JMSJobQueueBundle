@@ -54,7 +54,7 @@ class JobManager
     public function findJob($command, array $args = array())
     {
         return $this->getJobManager()->createQuery(
-            "SELECT j FROM JMSJobQueueBundle:Job j WHERE j.command = :command AND j.args = :args"
+            "SELECT j FROM " . Job::class . " j WHERE j.command = :command AND j.args = :args"
         )
             ->setParameter('command', $command)
             ->setParameter('args', $args, Types::JSON)
@@ -84,7 +84,7 @@ class JobManager
         $this->getJobManager()->flush();
 
         $firstJob = $this->getJobManager()->createQuery(
-            "SELECT j FROM JMSJobQueueBundle:Job j WHERE j.command = :command AND j.args = :args ORDER BY j.id ASC"
+            "SELECT j FROM " . Job::class . " j WHERE j.command = :command AND j.args = :args ORDER BY j.id ASC"
         )
             ->setParameter('command', $command)
             ->setParameter('args', $args, Types::JSON)
@@ -401,7 +401,7 @@ class JobManager
         }
 
         return $this->getJobManager()->createQuery(
-            "SELECT j, d FROM JMSJobQueueBundle:Job j LEFT JOIN j.dependencies d WHERE j.id IN (:ids)"
+            "SELECT j, d FROM " . Job::class . " j LEFT JOIN j.dependencies d WHERE j.id IN (:ids)"
         )
             ->setParameter('ids', $jobIds)
             ->getResult();
@@ -417,7 +417,7 @@ class JobManager
             return array();
         }
 
-        return $this->getJobManager()->createQuery("SELECT j FROM JMSJobQueueBundle:Job j WHERE j.id IN (:ids)")
+        return $this->getJobManager()->createQuery("SELECT j FROM " . Job::class . " j WHERE j.id IN (:ids)")
             ->setParameter('ids', $jobIds)
             ->getResult();
     }
@@ -429,7 +429,7 @@ class JobManager
                 "SELECT source_job_id FROM jms_job_dependencies WHERE dest_job_id = :id",
                 array('id' => $job->getId())
             )
-            ->fetchAll(\PDO::FETCH_COLUMN);
+            ->fetchFirstColumn();
 
         return $jobIds;
     }
@@ -437,7 +437,7 @@ class JobManager
     public function findLastJobsWithError($nbJobs = 10)
     {
         return $this->getJobManager()->createQuery(
-            "SELECT j FROM JMSJobQueueBundle:Job j WHERE j.state IN (:errorStates) AND j.originalJob IS NULL ORDER BY j.closedAt DESC"
+            "SELECT j FROM " . Job::class . " j WHERE j.state IN (:errorStates) AND j.originalJob IS NULL ORDER BY j.closedAt DESC"
         )
             ->setParameter('errorStates', array(Job::STATE_TERMINATED, Job::STATE_FAILED))
             ->setMaxResults($nbJobs)
@@ -447,7 +447,7 @@ class JobManager
     public function getAvailableQueueList()
     {
         $queues = $this->getJobManager()->createQuery(
-            "SELECT DISTINCT j.queue FROM JMSJobQueueBundle:Job j WHERE j.state IN (:availableStates)  GROUP BY j.queue"
+            "SELECT DISTINCT j.queue FROM " . Job::class . " j WHERE j.state IN (:availableStates)  GROUP BY j.queue"
         )
             ->setParameter('availableStates', array(Job::STATE_RUNNING, Job::STATE_NEW, Job::STATE_PENDING))
             ->getResult();
@@ -466,7 +466,7 @@ class JobManager
     public function getAvailableJobsForQueueCount($jobQueue)
     {
         $result = $this->getJobManager()->createQuery(
-            "SELECT j.queue FROM JMSJobQueueBundle:Job j WHERE j.state IN (:availableStates) AND j.queue = :queue"
+            "SELECT j.queue FROM " . Job::class . " j WHERE j.state IN (:availableStates) AND j.queue = :queue"
         )
             ->setParameter('availableStates', array(Job::STATE_RUNNING, Job::STATE_NEW, Job::STATE_PENDING))
             ->setParameter('queue', $jobQueue)

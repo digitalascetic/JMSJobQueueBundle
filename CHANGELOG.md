@@ -1,5 +1,11 @@
 # CHANGELOG
 
+7.1.1
+-----
+* `JobManager` DQL uses `Job::class` instead of the `JMSJobQueueBundle:Job` alias, which Doctrine ORM 3 removed.
+* `JobManager` reads dependency ids with `fetchFirstColumn()` instead of `fetchAll(\PDO::FETCH_COLUMN)`, removed in DBAL 4.
+* `ManyToAnyListener` declares column lengths as integers, as DBAL 4 requires.
+
 7.1.0
 -----
 * Compatible with Doctrine ORM 3 and DBAL 4, still working on ORM 2.20 and DBAL 3.
