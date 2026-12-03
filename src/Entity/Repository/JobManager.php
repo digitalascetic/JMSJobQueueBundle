@@ -19,7 +19,6 @@
 namespace JMS\JobQueueBundle\Entity\Repository;
 
 use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Util\ClassUtils;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
@@ -204,7 +203,7 @@ class JobManager
             $entity->__load();
         }
 
-        $relClass = ClassUtils::getClass($entity);
+        $relClass = $entity::class;
         $relId = $this->registry->getManagerForClass($relClass)->getMetadataFactory()
             ->getMetadataFor($relClass)->getIdentifierValues($entity);
         asort($relId);

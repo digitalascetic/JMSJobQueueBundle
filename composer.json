@@ -1,6 +1,6 @@
 {
   "name": "digitalascetic/job-queue-bundle",
-  "version": "7.2.0",
+  "version": "7.3.0",
   "description": "Allows to run and schedule Symfony console commands as background jobs.",
   "keywords": [
     "job",
@@ -22,8 +22,12 @@
       "email": "ed@ascetic.io"
     }
   ],
+  "conflict": {
+    "doctrine/doctrine-bundle": "<3.0",
+    "doctrine/orm": "<3.4"
+  },
   "require": {
-    "php": "^8.2",
+    "php": "^8.4",
     "symfony/framework-bundle": "^7.4",
     "symfony/process": "*",
     "symfony/orm-pack": "*"

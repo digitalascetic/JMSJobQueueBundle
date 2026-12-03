@@ -2,7 +2,6 @@
 
 namespace JMS\JobQueueBundle\Controller;
 
-use Doctrine\Common\Util\ClassUtils;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use JMS\JobQueueBundle\Entity\Job;
@@ -78,7 +77,7 @@ class JobController extends AbstractController
     {
         $relatedEntities = array();
         foreach ($job->getRelatedEntities() as $entity) {
-            $class = ClassUtils::getClass($entity);
+            $class = $entity::class;
             $relatedEntities[] = array(
                 'class' => $class,
                 'id' => json_encode(

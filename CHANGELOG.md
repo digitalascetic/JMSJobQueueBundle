@@ -1,5 +1,10 @@
 # CHANGELOG
 
+7.3.0
+-----
+* Requires PHP ^8.4 and conflicts with `doctrine/orm` <3.4 and `doctrine/doctrine-bundle` <3.0: entities are native lazy objects, there are no proxy classes any more. Doctrine ORM 2 is no longer supported.
+* Removed every use of `Doctrine\Common\Util\ClassUtils` in favour of `::class`; `doctrine/common` is no longer needed.
+
 7.2.0
 -----
 * Compatible with `doctrine/collections` 3.1, still working on 2.6.
