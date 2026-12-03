@@ -1,5 +1,11 @@
 # CHANGELOG
 
+7.2.0
+-----
+* Compatible with `doctrine/collections` 3.1, still working on 2.6.
+* `PersistentRelatedEntitiesCollection` declares the native return types of the collections 3 interfaces; `add()` now returns `void`.
+* `PersistentRelatedEntitiesCollection::matching()` accepts orderings as `\SortDirection` cases or as strings, and no longer fails when the criteria has no ordering.
+
 7.1.1
 -----
 * `JobManager` DQL uses `Job::class` instead of the `JMSJobQueueBundle:Job` alias, which Doctrine ORM 3 removed.

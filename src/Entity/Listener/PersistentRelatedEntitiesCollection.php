@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\Common\Collections\Expr\ClosureExpressionVisitor;
+use Doctrine\Common\Collections\ReadableCollection;
 use Doctrine\Common\Collections\Selectable;
 use Doctrine\Persistence\ManagerRegistry;
 use JMS\JobQueueBundle\Entity\Job;
@@ -36,7 +37,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return array<object> The PHP array representation of this collection.
      */
-    public function toArray()
+    public function toArray(): array
     {
         $this->initialize();
 
@@ -49,7 +50,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return object|false
      */
-    public function first()
+    public function first(): mixed
     {
         $this->initialize();
 
@@ -62,7 +63,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return object|false
      */
-    public function last()
+    public function last(): mixed
     {
         $this->initialize();
 
@@ -74,7 +75,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return string|integer
      */
-    public function key()
+    public function key(): int|string|null
     {
         $this->initialize();
 
@@ -86,7 +87,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return object|false
      */
-    public function next()
+    public function next(): mixed
     {
         $this->initialize();
 
@@ -98,7 +99,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return object|false
      */
-    public function current()
+    public function current(): mixed
     {
         $this->initialize();
 
@@ -111,7 +112,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param string|integer $key
      * @return object|null The removed element or NULL, if no element exists for the given key.
      */
-    public function remove($key)
+    public function remove($key): mixed
     {
         throw new \LogicException('remove() is not supported.');
     }
@@ -122,7 +123,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param object $element The element to remove.
      * @return boolean TRUE if this collection contained the specified element, FALSE otherwise.
      */
-    public function removeElement($element)
+    public function removeElement($element): bool
     {
         throw new \LogicException('removeElement() is not supported.');
     }
@@ -191,7 +192,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param mixed $key The key to check for.
      * @return boolean TRUE if the given key/index exists, FALSE otherwise.
      */
-    public function containsKey($key)
+    public function containsKey($key): bool
     {
         $this->initialize();
 
@@ -208,7 +209,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @return boolean TRUE if the given element is contained in the collection,
      *          FALSE otherwise.
      */
-    public function contains($element)
+    public function contains($element): bool
     {
         $this->initialize();
 
@@ -227,7 +228,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param Closure $p The predicate.
      * @return boolean TRUE if the predicate is TRUE for at least one element, FALSE otherwise.
      */
-    public function exists(Closure $p)
+    public function exists(Closure $p): bool
     {
         $this->initialize();
 
@@ -248,7 +249,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param mixed $element The element to search for.
      * @return mixed The key/index of the element or FALSE if the element was not found.
      */
-    public function indexOf($element)
+    public function indexOf($element): int|string|false
     {
         $this->initialize();
 
@@ -261,7 +262,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param mixed $key The key.
      * @return mixed The element or NULL, if no element exists for the given key.
      */
-    public function get($key)
+    public function get($key): mixed
     {
         $this->initialize();
 
@@ -276,7 +277,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return array
      */
-    public function getKeys()
+    public function getKeys(): array
     {
         $this->initialize();
 
@@ -288,7 +289,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return array
      */
-    public function getValues()
+    public function getValues(): array
     {
         $this->initialize();
 
@@ -318,7 +319,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param mixed $key
      * @param mixed $value
      */
-    public function set($key, $value)
+    public function set($key, $value): void
     {
         throw new \LogicException('set() is not supported.');
     }
@@ -329,7 +330,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param mixed $value
      * @return boolean Always TRUE.
      */
-    public function add($value): bool
+    public function add($value): void
     {
         throw new \LogicException('Adding new entities is not supported after creation.');
     }
@@ -367,7 +368,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param Closure $func
      * @return Collection
      */
-    public function map(Closure $func)
+    public function map(Closure $func): Collection
     {
         $this->initialize();
 
@@ -381,7 +382,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param Closure $p The predicate used for filtering.
      * @return Collection A collection with the results of the filter operation.
      */
-    public function filter(Closure $p)
+    public function filter(Closure $p): Collection
     {
         $this->initialize();
 
@@ -395,7 +396,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param Closure $p The predicate.
      * @return boolean TRUE, if the predicate yields TRUE for all elements, FALSE otherwise.
      */
-    public function forAll(Closure $p)
+    public function forAll(Closure $p): bool
     {
         $this->initialize();
 
@@ -417,7 +418,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *               of elements where the predicate returned TRUE, the second element
      *               contains the collection of elements where the predicate returned FALSE.
      */
-    public function partition(Closure $p)
+    public function partition(Closure $p): array
     {
         $this->initialize();
 
@@ -437,7 +438,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return __CLASS__ . '@' . spl_object_hash($this);
     }
@@ -445,7 +446,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
     /**
      * Clears the collection.
      */
-    public function clear()
+    public function clear(): void
     {
         throw new \LogicException('clear() is not supported.');
     }
@@ -461,7 +462,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param int $length
      * @return array
      */
-    public function slice($offset, $length = null)
+    public function slice($offset, $length = null): array
     {
         $this->initialize();
 
@@ -475,7 +476,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
      * @param Criteria $criteria
      * @return Collection
      */
-    public function matching(Criteria $criteria)
+    public function matching(Criteria $criteria): ReadableCollection
     {
         $this->initialize();
 
@@ -488,10 +489,12 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
             $filtered = array_filter($filtered, $filter);
         }
 
-        if (null !== $orderings = $criteria->getOrderings()) {
+        // Collections 2 returns 'ASC'/'DESC' strings, collections 3.1 returns \SortDirection cases.
+        if ($orderings = $criteria->getOrderings()) {
             $next = null;
             foreach (array_reverse($orderings) as $field => $ordering) {
-                $next = ClosureExpressionVisitor::sortByField($field, $ordering == 'DESC' ? -1 : 1, $next);
+                $descending = $ordering instanceof \UnitEnum ? 'Descending' === $ordering->name : 'DESC' === strtoupper($ordering);
+                $next = ClosureExpressionVisitor::sortByField($field, $descending ? -1 : 1, $next);
             }
 
             usort($filtered, $next);
@@ -556,7 +559,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
         $this->entities = $entities;
     }
 
-    public function findFirst(Closure $p)
+    public function findFirst(Closure $p): mixed
     {
         $this->initialize();
 
@@ -564,7 +567,7 @@ class PersistentRelatedEntitiesCollection implements Collection, Selectable
         return reset($matched);
     }
 
-    public function reduce(Closure $func, mixed $initial = null)
+    public function reduce(Closure $func, mixed $initial = null): mixed
     {
         $this->initialize();
 
